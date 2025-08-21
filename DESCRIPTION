@@ -1,7 +1,7 @@
 Package: discourseAnalytics
 Type: Package
 Title: Analytics and Reporting for Discourse Forums
-Version: 0.1.0
+Version: 0.1.1
 Author: Your Name <your.email@example.com>
 Maintainer: Your Name <your.email@example.com>
 Description: Provides functions to extract and analyze key performance indicators (KPIs) 

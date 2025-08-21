@@ -117,6 +117,36 @@ load_from_cache <- function(cache_key, max_age_hours = 24) {
   })
 }
 
+#' Generic Cached Data Fetcher
+#'
+#' @param cache_key Character. Unique cache identifier
+#' @param cache_hours Numeric. Cache validity in hours
+#' @param use_cache Logical. Whether to use caching
+#' @param data_fetcher Function. Function that fetches fresh data when cache is invalid
+#' @param data_type Character. Description of data type for messages
+#' @return Data returned by data_fetcher function
+with_cache <- function(cache_key, cache_hours, use_cache, data_fetcher, data_type = "Daten") {
+  # Check cache first
+  if (use_cache) {
+    cached_data <- load_from_cache(cache_key, cache_hours)
+    if (!is.null(cached_data)) {
+      message("Verwende gecachte ", data_type)
+      return(cached_data)
+    }
+  }
+  
+  # Fetch fresh data
+  message("Lade ", data_type, " von API...")
+  data <- data_fetcher()
+  
+  # Save to cache
+  if (use_cache) {
+    save_to_cache(data, cache_key)
+  }
+  
+  return(data)
+}
+
 #' Clear All Cache
 #'
 #' @export

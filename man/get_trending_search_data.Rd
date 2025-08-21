@@ -5,14 +5,14 @@
 \title{Get Trending Search Terms}
 \usage{
 get_trending_search_data(
-  start_date = "2021-04-22",
+  start_date = NULL,
   end_date = Sys.Date(),
   use_cache = TRUE,
   cache_hours = 12
 )
 }
 \arguments{
-\item{start_date}{Date or character. Start date (default: "2021-04-22")}
+\item{start_date}{Date or character. Start date (default: 30 days ago, or specify "2021-04-22" for your instance start)}
 
 \item{end_date}{Date or character. End date (default: current date)}
 

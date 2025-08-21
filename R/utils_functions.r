@@ -4,7 +4,8 @@
 #' @return Date object
 #' @export
 parse_date_input <- function(date_string) {
-  if (is.null(date_string) || date_string == "") {
+  # Handle NULL
+  if (is.null(date_string)) {
     return(Sys.Date())
   }
   
@@ -12,6 +13,14 @@ parse_date_input <- function(date_string) {
   if (inherits(date_string, "Date")) {
     return(date_string)
   }
+  
+  # Handle empty string or NA
+  if (is.na(date_string) || (is.character(date_string) && date_string == "")) {
+    return(Sys.Date())
+  }
+  
+  # Convert to character if needed
+  date_string <- as.character(date_string)
   
   # Various supported formats
   possible_formats <- c("%Y-%m-%d", "%d.%m.%Y", "%d/%m/%Y", "%Y%m%d", "%d-%m-%Y")
