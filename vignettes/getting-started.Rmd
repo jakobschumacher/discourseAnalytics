@@ -1,0 +1,234 @@
+---
+title: "Getting Started with discourseAnalytics"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with discourseAnalytics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+# discourseAnalytics: Discourse Forum Analytics in R
+
+Das `discourseAnalytics` Package macht es einfach, Daten aus Discourse-Foren zu extrahieren und zu analysieren. Dieses Tutorial zeigt Ihnen, wie Sie schnell anfangen können.
+
+## Installation
+
+```{r install}
+# Installation von GitHub
+devtools::install_github("jakobschumacher/discourseAnalytics")
+```
+
+## Setup
+
+### 1. API-Credentials einrichten
+
+Zuerst müssen Sie Ihre Discourse API-Credentials konfigurieren:
+
+```{r setup}
+library(discourseAnalytics)
+
+# Interaktive Einrichtung der API-Credentials
+setup_discourse_auth()
+```
+
+Sie benötigen:
+
+- **Base URL** Ihrer Discourse-Instanz (z.B. `https://forum.example.com/`)
+- **API Key** (erstellen Sie einen Read-Only API Key in Ihrem Admin-Panel)
+- **Admin Username**
+
+### 2. Verbindung testen
+
+```{r check}
+# Status prüfen
+check_discourse_status()
+```
+
+## Daten laden
+
+### Schneller Start: Alle Daten auf einmal
+
+```{r all_data}
+# Alle Daten der letzten 30 Tage laden (Standard)
+data <- get_all_discourse_data()
+
+# Überblick über die Daten
+str(data)
+```
+
+### Einzelne Datentypen
+
+```{r individual_data}
+# Posts und Topics
+posts <- get_posts_data()
+head(posts)
+
+# Kategorien
+categories <- get_categories_data()
+head(categories)
+
+# User-Daten
+users <- get_users_data()
+head(users)
+
+# Tägliche Engagement-Daten (letzte 30 Tage)
+engagement <- get_daily_engaged_data()
+head(engagement)
+
+# Page Views (letzte 30 Tage)
+views <- get_page_views_data()
+head(views)
+
+# Trending Search Terms (letzte 30 Tage)
+searches <- get_trending_search_data()
+head(searches)
+```
+
+## Flexible Zeiträume
+
+Das Package bietet intelligente Standard-Zeiträume:
+
+```{r dates}
+# Standard: letzte 30 Tage
+engagement_30d <- get_daily_engaged_data()
+
+# Spezifischer Zeitraum
+engagement_custom <- get_daily_engaged_data(
+  start_date = "2024-01-01", 
+  end_date = "2024-01-31"
+)
+
+# Relative Daten
+engagement_week <- get_daily_engaged_data(start_date = Sys.Date() - 7)
+
+# Vollständige Historie (falls Sie das Startdatum Ihrer Instanz kennen)
+engagement_full <- get_daily_engaged_data(start_date = "2021-04-22")
+
+# Verschiedene Datumsformate werden unterstützt
+engagement_german <- get_daily_engaged_data(start_date = "01.01.2024")
+```
+
+## Basis-Analyse
+
+Hier sind einige einfache Analysen, die Sie durchführen können:
+
+```{r analysis}
+library(dplyr)
+
+# Alle Daten laden
+data <- get_all_discourse_data()
+
+# Basis-Statistiken
+cat("Anzahl Posts:", nrow(data$posts), "\n")
+cat("Anzahl User:", nrow(data$users), "\n")
+cat("Anzahl Kategorien:", nrow(data$categories), "\n")
+
+# Top Kategorien nach Aktivität
+top_categories <- data$categories %>%
+  arrange(desc(post_count)) %>%
+  head(5)
+print(top_categories)
+
+# Aktive User in den letzten 30 Tagen
+recent_users <- data$users %>%
+  filter(last_seen_at > Sys.Date() - 30) %>%
+  nrow()
+cat("Aktive User (letzte 30 Tage):", recent_users, "\n")
+
+# Posts pro Monat
+posts_monthly <- data$posts %>%
+  mutate(month = format(created_at, "%Y-%m")) %>%
+  group_by(month) %>%
+  summarise(
+    topics = n(),
+    total_posts = sum(posts_count, na.rm = TRUE),
+    total_views = sum(views, na.rm = TRUE),
+    avg_engagement = mean(like_count, na.rm = TRUE),
+    .groups = 'drop'
+  )
+print(posts_monthly)
+```
+
+## Cache-Verwaltung
+
+Das Package verwendet intelligentes Caching für bessere Performance:
+
+```{r cache}
+# Cache-Status anzeigen
+check_discourse_status()
+
+# Cache für eine Funktion deaktivieren
+posts_fresh <- get_posts_data(use_cache = FALSE)
+
+# Benutzerdefinierte Cache-Zeit
+engagement_1h <- get_daily_engaged_data(cache_hours = 1)
+
+# Gesamten Cache leeren
+clear_discourse_cache()
+```
+
+## Erweiterte Datumsbehandlung
+
+```{r dates_advanced}
+# Vordefinierte Bereiche verwenden
+range_90d <- get_date_range(90)
+engagement_90d <- get_daily_engaged_data(
+  start_date = range_90d$start_date,
+  end_date = range_90d$end_date
+)
+
+# Aktuelles Jahr
+year_range <- get_current_year_range()
+views_year <- get_page_views_data(
+  start_date = year_range$start_date
+)
+
+# Datum-Parsing mit verschiedenen Formaten
+parse_date_input("2024-01-01")    # ISO-Format
+parse_date_input("01.01.2024")    # Deutsches Format
+parse_date_input("01/01/2024")    # US-Format
+```
+
+## Fehlerbehandlung
+
+Das Package hat eingebaute Fehlerbehandlung:
+
+```{r error_handling}
+# Credentials prüfen
+if (!has_discourse_credentials()) {
+  cat("Bitte konfigurieren Sie zuerst Ihre API-Credentials mit setup_discourse_auth()")
+}
+
+# Bei Problemen: Cache leeren
+clear_discourse_cache()
+
+# Status prüfen
+check_discourse_status()
+
+# Hilfe anzeigen
+discourse_help()
+```
+
+## Nächste Schritte
+
+- Schauen Sie sich die [Funktionsreferenz](reference/index.html) für Details zu allen Funktionen an
+- Erkunden Sie erweiterte Analysemöglichkeiten mit Paketen wie `ggplot2` für Visualisierungen
+- Nutzen Sie `dplyr` für komplexere Datenmanipulation
+- Setzen Sie regelmäßige Reports mit `rmarkdown` auf
+
+## Support
+
+Bei Problemen oder Fragen:
+
+1. Status prüfen: `check_discourse_status()`
+2. Hilfe anzeigen: `discourse_help()`
+3. Cache leeren: `clear_discourse_cache()`
+4. Issues auf GitHub: https://github.com/jakobschumacher/discourseAnalytics/issues

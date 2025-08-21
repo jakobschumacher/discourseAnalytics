@@ -1,0 +1,92 @@
+url: https://jakobschumacher.github.io/discourseAnalytics/
+
+template:
+  bootstrap: 5
+  theme: arrow-light
+  bslib:
+    primary: "#0073B7"
+    secondary: "#6C757D"
+    success: "#28A745"
+    info: "#17A2B8"
+    warning: "#FFC107"
+    danger: "#DC3545"
+
+home:
+  title: "discourseAnalytics"
+  description: "R Package für Discourse Forum Analytics über die Discourse API"
+  
+navbar:
+  structure:
+    left: [intro, reference, articles, tutorials, news]
+    right: [search, github]
+  components:
+    github:
+      icon: fab-github
+      href: https://github.com/jakobschumacher/discourseAnalytics
+      aria-label: GitHub
+
+reference:
+- title: "Erste Schritte"
+  desc: "Grundlegende Setup- und Hilfsfunktionen"
+  contents:
+  - setup_discourse_auth
+  - check_discourse_status  
+  - has_discourse_credentials
+  - discourse_help
+
+- title: "Authentifizierung"
+  desc: "API-Credentials verwalten"
+  contents:
+  - get_discourse_auth
+  - remove_discourse_credentials
+  - test_discourse_connection
+
+- title: "Datenabfrage"
+  desc: "Hauptfunktionen für Discourse-Daten"
+  contents:
+  - get_all_discourse_data
+  - get_posts_data
+  - get_categories_data
+  - get_users_data
+  - get_daily_engaged_data
+  - get_page_views_data
+  - get_trending_search_data
+
+- title: "Hilfsfunktionen"
+  desc: "Datum-Parsing und Zeitbereich-Funktionen"
+  contents:
+  - parse_date_input
+  - get_date_range
+  - get_current_year_range
+
+- title: "Cache-Verwaltung"
+  desc: "Caching-System für bessere Performance"
+  contents:
+  - clear_discourse_cache
+  - with_cache
+  - get_cache_dir
+  - is_cache_valid
+  - load_from_cache
+  - save_to_cache
+
+- title: "Debug & Testing"
+  desc: "Entwickler-Tools für Debugging"
+  contents:
+  - debug_api_response
+  - test_all_endpoints
+  - discourse_api_request
+
+footer:
+  structure:
+    left: [developed_by, built_with]
+    right: [github]
+  components:
+    developed_by: "Entwickelt von [Jakob Schumacher](https://github.com/jakobschumacher)"
+    built_with: "Erstellt mit [pkgdown](https://pkgdown.r-lib.org/index.html)"
+    github:
+      icon: fab-github
+      href: https://github.com/jakobschumacher/discourseAnalytics/
+
+authors:
+  Jakob Schumacher:
+    href: https://github.com/jakobschumacher

@@ -8,6 +8,8 @@ Description: Provides functions to extract and analyze key performance indicator
     from Discourse forum instances via the Discourse API. Includes data retrieval, 
     caching, and basic analytics for posts, users, categories, and engagement metrics.
 License: MIT + file LICENSE
+URL: https://jakobschumacher.github.io/discourseAnalytics/
+BugReports: https://github.com/jakobschumacher/discourseAnalytics/issues
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 3.5.0)
