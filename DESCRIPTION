@@ -1,0 +1,21 @@
+Package: discourseAnalytics
+Type: Package
+Title: Analytics and Reporting for Discourse Forums
+Version: 0.1.0
+Author: Your Name <your.email@example.com>
+Maintainer: Your Name <your.email@example.com>
+Description: Provides functions to extract and analyze key performance indicators (KPIs) 
+    from Discourse forum instances via the Discourse API. Includes data retrieval, 
+    caching, and basic analytics for posts, users, categories, and engagement metrics.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 3.5.0)
+Imports:
+    httr,
+    jsonlite,
+    utils
+Suggests:
+    testthat (>= 3.0.0)
+RoxygenNote: 7.3.2
+
